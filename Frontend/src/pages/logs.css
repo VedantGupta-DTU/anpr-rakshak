@@ -1,0 +1,631 @@
+/* ==========================================================================
+   Logs.css — DTU Rakshak "Entry / Exit Logs" page
+   Token system
+   Color:
+     --bg            #f4f5fb  page background (soft lavender-grey)
+     --surface       #ffffff  cards / table
+     --border        #e7e8f2  hairline borders
+     --ink           #1c1d2e  primary text
+     --ink-soft      #6b6d85  secondary text
+     --ink-faint     #9698ac  tertiary / muted text
+     --brand         #4f46e5  indigo accent (active states, links)
+     --sidebar-bg    #14152b  deep navy sidebar
+     --sidebar-hover #1f2140
+     --sidebar-active #2a2c56 with violet left rail
+     --green / --red / --amber / --gray  status colors, soft bg variants
+   Type: system sans stack, tight display weight for numbers, regular body
+   ========================================================================== */
+
+.main {
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --border: #e7e8f2;
+  --ink: #1c1d2e;
+  --ink-soft: #6b6d85;
+  --ink-faint: #9698ac;
+  --brand: #4f46e5;
+  --brand-dark: #14152b;
+  --green: #16a34a;
+  --green-bg: #dcf6e3;
+  --red: #dc2626;
+  --red-bg: #fde3e3;
+  --amber: #b45309;
+  --amber-bg: #fef2d5;
+  --gray: #6b6d85;
+  --gray-bg: #eceef5;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-card: 0 1px 2px rgba(20, 21, 43, 0.04), 0 8px 24px rgba(20, 21, 43, 0.06);
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  padding: 28px 32px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.main *,
+.main *::before,
+.main *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.topbar h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.topbar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* NOTE: the rules below are scoped to `.main` on purpose.
+   This file defines its own token set (--brand/--surface/--ink-soft) on `.main`
+   (see the top of this file), but used to declare `.btn`, `.btn-primary` etc.
+   globally. Pages without a `.main` ancestor — Login, Signup, ForgotPassword —
+   matched those rules while the tokens were undefined, so `background` computed
+   to `transparent` against a literal `color: #fff`: an invisible submit button.
+   Keep button rules here scoped, or move them into styles/components.css. */
+
+/* ---------- Buttons shared ---------- */
+
+.main .btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.main .btn:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.main .btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+
+.main .btn-primary-dark {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.main .btn-primary-dark:hover {
+  background: #23244a;
+  border-color: #23244a;
+  color: #fff;
+}
+
+.main .icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.main .icon-btn:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------- Search + select ---------- */
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: var(--ink-faint);
+  min-width: 220px;
+}
+
+.search-wrap svg {
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+.search-wrap:focus-within {
+  border-color: var(--brand);
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--ink);
+  width: 100%;
+}
+
+.search-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.form-select,
+.filter-select {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B6D85' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border-radius: var(--radius-sm);
+  padding: 9px 32px 9px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.form-select:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+/* ---------- Stat cards ---------- */
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-green { color: var(--green); }
+.stat-red { color: var(--red); }
+
+/* ---------- Chart + gate activity panels ---------- */
+
+.panels-row {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panel-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin-left: 4px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-dark { background: var(--brand-dark); }
+.dot-light { background: #b7b9d8; }
+
+.chart-svg {
+  width: 100%;
+  height: 160px;
+  display: block;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-line-dark { stroke: var(--brand-dark); }
+.chart-line-light { stroke: #b7b9d8; }
+
+.chart-axis-label {
+  font-size: 8px;
+  fill: var(--ink-faint);
+  text-anchor: middle;
+}
+
+.chart-empty {
+  padding: 48px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.gate-panel h3 {
+  margin-bottom: 16px;
+}
+
+.gate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gate-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gate-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gate-pct {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.gate-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gray-bg);
+  overflow: hidden;
+}
+
+.gate-bar-fill {
+  height: 100%;
+  width: var(--pct, 0%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), #7c6ff0);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  width: fit-content;
+}
+
+.tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--ink);
+  background: var(--gray-bg);
+}
+
+.tab.active {
+  color: #ffffff;
+  background: var(--brand);
+}
+
+/* ---------- Card / table container ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+thead th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  padding: 12px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 14px 20px;
+  font-size: 13.5px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.clickable-row:hover {
+  background: var(--bg);
+}
+
+/* `.plate` is a design-system component defined in styles/components.css as a
+   dark chip with white text. Overriding only its `color` here left the chip
+   background in place and rendered dark-on-dark (invisible plate numbers in
+   every table). Keep the chip and inherit its colour; only weight/tracking is
+   customised. */
+.main .plate {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cell-bold {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cell-sub {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.cell-sm {
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.cell-muted {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.green {
+  color: var(--green);
+  background: var(--green-bg);
+}
+
+.badge.red {
+  color: var(--red);
+  background: var(--red-bg);
+}
+
+.badge.amber {
+  color: var(--amber);
+  background: var(--amber-bg);
+}
+
+.badge.gray {
+  color: var(--gray);
+  background: var(--gray-bg);
+}
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.main .btn-icon {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main .btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.main .btn-primary:hover {
+  background: #4338ca;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+
+.main .btn-secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1180px) {
+  .panels-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 20px 16px 32px;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-right {
+    width: 100%;
+  }
+
+  .search-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+
+  table {
+    min-width: 640px;
+  }
+}

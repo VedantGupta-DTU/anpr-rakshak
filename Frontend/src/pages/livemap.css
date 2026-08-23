@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Live Map — page styles
+   ========================================================================== */
+
+.livemap-page {
+  --lm-bg:            #f4f6fa;
+  --lm-card:          #ffffff;
+  --lm-border:        #e6e9f0;
+  --lm-text:          #14181f;
+  --lm-text-muted:    #6b7280;
+  --lm-text-faint:    #9aa1ae;
+  --lm-blue:          #2f5fde;
+  --lm-blue-bg:       #eff6ff;
+  --lm-radius-lg:     16px;
+  --lm-radius-md:     10px;
+  --lm-radius-pill:   999px;
+  --lm-shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 8px 24px rgba(20, 24, 31, 0.10);
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--lm-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--lm-text);
+}
+
+.livemap-page *,
+.livemap-page *::before,
+.livemap-page *::after {
+  box-sizing: border-box;
+}
+
+.livemap-status {
+  padding: 24px;
+  font-size: 14px;
+  color: var(--lm-text-muted);
+}
+
+/* ---------- Map area ---------- */
+
+.livemap-map-wrap {
+  position: relative;
+  height: 60vh;
+  flex-shrink: 0;
+}
+
+/* Floating search bar */
+
+.livemap-search-wrap {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  width: min(360px, calc(100% - 36px));
+  background: var(--lm-card);
+  border-radius: var(--lm-radius-pill);
+  box-shadow: var(--lm-shadow);
+  padding: 0 16px;
+}
+
+.livemap-search-icon {
+  color: var(--lm-text-faint);
+  flex-shrink: 0;
+}
+
+.livemap-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 10px;
+  font-size: 13.5px;
+  color: var(--lm-text);
+}
+
+.livemap-search-input::placeholder {
+  color: var(--lm-text-faint);
+}
+
+/* Floating map controls */
+
+.livemap-controls {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.livemap-control-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lm-card);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--lm-radius-md);
+  box-shadow: var(--lm-shadow);
+  color: var(--lm-text);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.livemap-control-btn:hover {
+  background: var(--lm-blue-bg);
+  color: var(--lm-blue);
+  border-color: #c7d7fb;
+}
+
+.livemap-control-btn.active {
+  background: var(--lm-blue);
+  color: #ffffff;
+  border-color: var(--lm-blue);
+}
+
+/* ---------- Timeline panel ---------- */
+
+.livemap-timeline-wrap {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.livemap-timeline-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--lm-card);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--lm-radius-lg);
+  box-shadow: var(--lm-shadow);
+  overflow: hidden;
+}
+
+.livemap-timeline-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--lm-border);
+}
+
+.livemap-timeline-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--lm-text);
+}
+
+.livemap-timeline-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--lm-text-muted);
+}
+
+.livemap-table-wrap {
+  overflow-x: auto;
+}
+
+.livemap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.livemap-table thead {
+  background: #fafbfd;
+}
+
+.livemap-table thead th {
+  padding: 12px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lm-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--lm-border);
+  white-space: nowrap;
+}
+
+.livemap-table tbody tr {
+  border-bottom: 1px solid var(--lm-border);
+  transition: background 0.12s ease;
+}
+
+.livemap-table tbody tr:nth-child(even) {
+  background: #fafbfd;
+}
+
+.livemap-table tbody tr:hover {
+  background: #f0f4ff;
+}
+
+.livemap-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.livemap-table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--lm-text);
+}
+
+.livemap-order-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lm-blue-bg);
+  color: var(--lm-blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.livemap-cell-strong {
+  font-weight: 600;
+  color: var(--lm-text);
+}
+
+.livemap-cell-mono {
+  color: var(--lm-text-muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+}
+
+.livemap-cell-muted {
+  color: var(--lm-text-muted);
+}
+
+.livemap-empty {
+  padding: 24px !important;
+  text-align: center;
+  color: var(--lm-text-muted);
+  white-space: normal !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .livemap-map-wrap {
+    height: 45vh;
+  }
+
+  .livemap-search-wrap {
+    width: calc(100% - 24px);
+    left: 12px;
+    top: 12px;
+  }
+
+  .livemap-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .livemap-timeline-wrap {
+    padding: 16px;
+  }
+
+  .livemap-table td,
+  .livemap-table th {
+    padding: 12px 14px;
+  }
+}

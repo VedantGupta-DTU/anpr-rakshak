@@ -1,0 +1,28 @@
+import { Router } from "express";
+import {
+    createVehicle,
+    getVehicles,
+    getVehicle,
+    updateVehicle,
+    deleteVehicle,
+    bulkImportVehicles,
+} from "../controllers/vehicle.controller.js";
+import verifyJWT from "../middlewares/auth.middleware.js";
+import { requirePermission } from "../middlewares/rbac.middleware.js";
+import { PERMISSIONS } from "../configs/permissions.config.js";
+import { uploadCsv } from "../middlewares/upload.middleware.js";
+
+const router = Router();
+
+// All vehicle routes require authentication and MANAGE_VEHICLES permission
+router.use(verifyJWT);
+router.use(requirePermission(PERMISSIONS.MANAGE_VEHICLES));
+
+router.post("/bulk", uploadCsv, bulkImportVehicles);
+router.post("/", createVehicle);
+router.get("/", getVehicles);
+router.get("/:vehicleNo", getVehicle);
+router.put("/:vehicleNo", updateVehicle);
+router.delete("/:vehicleNo", deleteVehicle);
+
+export default router;

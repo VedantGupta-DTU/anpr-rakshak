@@ -1,0 +1,33 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# DTU Rakshak — Netra ANPR edge service dependencies
+# ══════════════════════════════════════════════════════════════════════════════
+# Python 3.10+.  Install with:  pip install -r requirements.txt
+#
+# The GLM-OCR vision-language model (~2.65 GB) this service used to load is no
+# longer required — recognition now runs on the PP-OCRv5 CTC recognizer driven
+# through the grammar-constrained decoder in netra/gcd/.
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Service ──────────────────────────────────────────────────────────────────
+Flask>=3.0.0
+flask-cors>=5.0.0
+python-dotenv>=1.0.0
+requests>=2.32.0
+
+# ── Detection (YOLO) ─────────────────────────────────────────────────────────
+ultralytics>=8.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ── Recognition (PP-OCRv5 + grammar-constrained CTC decoding) ────────────────
+# paddlepaddle provides paddle.inference, which netra/gcd/paddle_lattice.py
+# uses to pull per-timestep CTC posteriors out of the recognition model.
+# paddleocr provides the detect+recognize pipeline used by the repair fallback.
+paddlepaddle>=3.0.0
+paddleocr>=3.0.0
+PyYAML>=6.0
+
+# ── Imaging / numerics ───────────────────────────────────────────────────────
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0

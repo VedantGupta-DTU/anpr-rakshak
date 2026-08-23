@@ -1,0 +1,957 @@
+/* ============================================================
+   Cameras.css — DTU Rakshak / Campus Cameras page
+   Shares the same design tokens/base classes as Vehicles.css so
+   both pages look consistent inside the same shell.
+   ============================================================ */
+
+.cameras-page {
+  --brand: #16a34a;
+  --brand-dark: #15803d;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-text: #1d4ed8;
+  --gray-light: #f1f5f9;
+  --gray-text: #475569;
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #94a3b8;
+  --border: #e2e8f0;
+  --bg: #f6f8fb;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 32px 40px;
+  box-sizing: border-box;
+}
+
+.cameras-page * {
+  box-sizing: border-box;
+}
+
+/* ── Topbar ─────────────────────────────────────────────── */
+
+.cameras-page .topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.cameras-page .topbar h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cameras-page .topbar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.cameras-page .topbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+
+.cameras-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.cameras-page .btn:active {
+  transform: translateY(1px);
+}
+
+.cameras-page .btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25);
+}
+
+.cameras-page .btn-primary:hover {
+  background: var(--brand-dark);
+}
+
+.cameras-page .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cameras-page .btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.cameras-page .btn-secondary:hover {
+  background: var(--gray-light);
+  border-color: #cbd5e1;
+}
+
+.cameras-page .btn-danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--border);
+}
+
+.cameras-page .btn-danger:hover {
+  background: var(--danger-light);
+  border-color: #fecaca;
+}
+
+.cameras-page .btn-icon {
+  padding: 8px;
+  width: 32px;
+  height: 32px;
+}
+
+.cameras-page .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.cameras-page .btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Stat cards ─────────────────────────────────────────── */
+
+.cameras-page .cam-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cameras-page .cam-stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+
+.cameras-page .cam-accent-blue { border-left-color: var(--blue); }
+.cameras-page .cam-accent-green { border-left-color: var(--brand); }
+.cameras-page .cam-accent-red { border-left-color: var(--danger); }
+
+.cameras-page .cam-stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cameras-page .cam-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cameras-page .cam-stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cameras-page .cam-icon-blue { background: var(--blue-light); color: var(--blue-text); }
+.cameras-page .cam-icon-green-flat { background: var(--green-light); color: var(--brand-dark); }
+.cameras-page .cam-icon-red { background: var(--danger-light); color: var(--danger); }
+
+.cameras-page .cam-stat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cameras-page .cam-stat-value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.cameras-page .cam-trend-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.cameras-page .cam-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cameras-page .cam-pill-green { background: var(--green-light); color: var(--brand-dark); }
+.cameras-page .cam-pill-red { background: var(--danger-light); color: var(--danger); }
+.cameras-page .cam-pill-neutral { background: var(--gray-light); color: var(--gray-text); }
+
+/* ── Chart + Map panels ─────────────────────────────────── */
+
+.cameras-page .cam-panels {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cameras-page .cam-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cameras-page .cam-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cameras-page .cam-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cameras-page .cam-panel-expand {
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.cameras-page .cam-chart-svg {
+  width: 100%;
+  height: 200px;
+}
+
+.cameras-page .cam-chart-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.cameras-page .cam-chart-line {
+  stroke: var(--brand);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cameras-page .cam-chart-dot {
+  fill: var(--brand);
+}
+
+.cameras-page .cam-chart-dot-highlight {
+  fill: #fff;
+  stroke: var(--brand);
+  stroke-width: 3;
+}
+
+.cameras-page .cam-chart-tooltip {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cameras-page .cam-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-faint);
+  padding: 0 4px;
+  margin-top: 4px;
+}
+
+.cameras-page .cam-panel-map {
+  min-width: 0;
+}
+
+.cameras-page .cam-map-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 14px 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.cameras-page .cam-map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.cameras-page .cam-pin-active { color: var(--brand); }
+.cameras-page .cam-pin-faulty { color: var(--danger); }
+
+.cameras-page .cam-pin-pos-0 { left: 18%; top: 34%; }
+.cameras-page .cam-pin-pos-1 { left: 85%; top: 26%; }
+.cameras-page .cam-pin-pos-2 { left: 52%; top: 48%; }
+.cameras-page .cam-pin-pos-3 { left: 64%; top: 58%; }
+.cameras-page .cam-pin-pos-4 { left: 20%; top: 76%; }
+
+.cameras-page .cam-map-btn {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.cameras-page .cam-map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.cameras-page .cam-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cameras-page .cam-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cameras-page .cam-legend-green { background: var(--brand); }
+.cameras-page .cam-legend-red { background: var(--danger); }
+
+/* ── Card & Toolbar ─────────────────────────────────────── */
+
+.cameras-page .card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.cameras-page .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.cameras-page .cam-inventory-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cameras-page .cam-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cameras-page .search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+}
+
+.cameras-page .search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.cameras-page .search-input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.cameras-page .search-input:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cameras-page .search-input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+
+.cameras-page .table-wrap {
+  overflow-x: auto;
+}
+
+.cameras-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cameras-page thead th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 12px 20px;
+  background: #fafbfd;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.cameras-page tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s ease;
+}
+
+.cameras-page tbody tr:last-child {
+  border-bottom: none;
+}
+
+.cameras-page tbody tr:hover {
+  background: #f8fafc;
+}
+
+.cameras-page tbody td {
+  padding: 14px 20px;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.cameras-page .cam-location-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cameras-page .cam-location-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--blue-light);
+  color: var(--blue-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cameras-page .cell-bold {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cameras-page .cell-sm {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.cameras-page .cell-mono,
+.cameras-page .cell-mono-sm {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--ink-soft);
+}
+
+.cameras-page .cell-mono-sm {
+  font-size: 12.5px;
+}
+
+.cameras-page .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 20px;
+  color: var(--ink-faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Badges ─────────────────────────────────────────────── */
+
+.cameras-page .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cameras-page .badge.blue { background: var(--blue-light); color: var(--blue-text); }
+.cameras-page .badge.green { background: var(--green-light); color: var(--brand-dark); }
+.cameras-page .badge.red { background: var(--danger-light); color: var(--danger); }
+.cameras-page .badge.gray { background: var(--gray-light); color: var(--gray-text); }
+
+.cameras-page .cam-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cameras-page .cam-status-online { background: var(--green-light); color: var(--brand-dark); }
+.cameras-page .cam-status-offline { background: var(--danger-light); color: var(--danger); }
+
+/* ── Row actions ────────────────────────────────────────── */
+
+.cameras-page .actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Table footer ───────────────────────────────────────── */
+
+.cameras-page .cam-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cameras-page .cam-footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cameras-page .cam-footer-page {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Modal ──────────────────────────────────────────────── */
+
+.cameras-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.cameras-page .modal {
+  background: #fff;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+  padding: 24px 28px 28px;
+}
+
+.cameras-page .modal-lg { max-width: 640px; }
+.cameras-page .modal-sm { max-width: 420px; }
+
+.cameras-page .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cameras-page .modal-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cameras-page .modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.cameras-page .modal-close:hover {
+  background: var(--gray-light);
+  color: var(--ink);
+}
+
+.cameras-page .modal-body-text {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+/* ── Form ───────────────────────────────────────────────── */
+
+.cameras-page .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cameras-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cameras-page .form-row .form-group {
+  margin-bottom: 0;
+}
+
+.cameras-page .form-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.cameras-page .form-input,
+.cameras-page .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cameras-page .form-input:focus,
+.cameras-page .form-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cameras-page .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ── Alerts ─────────────────────────────────────────────── */
+
+.cameras-page .alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.cameras-page .alert-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+/* ── Spinner ────────────────────────────────────────────── */
+
+.cameras-page .spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: cam-spin 0.7s linear infinite;
+}
+
+@keyframes cam-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── CSV import modal ───────────────────────────────────── */
+
+.cameras-page .csv-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--blue-light);
+  color: var(--blue-text);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.cameras-page .csv-hint code {
+  background: rgba(37, 99, 235, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.cameras-page .csv-hint .btn-link {
+  margin-left: auto;
+}
+
+.cameras-page .csv-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink-faint);
+  background: var(--bg);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  margin-bottom: 6px;
+}
+
+.cameras-page .csv-drop-zone:hover,
+.cameras-page .csv-drop-zone.dragging {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue-text);
+}
+
+.cameras-page .csv-drop-zone.has-file {
+  border-color: var(--brand);
+  background: var(--green-light);
+  color: var(--brand-dark);
+}
+
+.cameras-page .csv-placeholder p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: inherit;
+}
+
+.cameras-page .csv-browse {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cameras-page .csv-hint-small {
+  font-size: 12px !important;
+  color: var(--ink-faint) !important;
+  margin-top: 4px !important;
+}
+
+.cameras-page .csv-file-chosen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cameras-page .csv-filename {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cameras-page .csv-filesize {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+/* ── CSV result summary ─────────────────────────────────── */
+
+.cameras-page .csv-result-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cameras-page .csv-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.cameras-page .csv-stat strong {
+  font-size: 15px;
+  margin-right: 3px;
+}
+
+.cameras-page .csv-stat.green { background: var(--green-light); color: var(--brand-dark); }
+.cameras-page .csv-stat.amber { background: var(--amber-light); color: var(--amber); }
+.cameras-page .csv-stat.red { background: var(--danger-light); color: var(--danger); }
+
+.cameras-page .csv-errors-wrap {
+  margin-bottom: 6px;
+}
+
+.cameras-page .csv-errors-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.cameras-page .csv-error-table {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.cameras-page .csv-error-table table {
+  font-size: 13px;
+}
+
+.cameras-page .csv-error-table thead th {
+  position: sticky;
+  top: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .cameras-page .cam-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cameras-page {
+    padding: 20px 16px;
+  }
+
+  .cameras-page .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cameras-page .topbar-actions {
+    justify-content: flex-end;
+  }
+
+  .cameras-page .cam-stat-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cameras-page .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cameras-page .cam-toolbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cameras-page .search-wrap {
+    min-width: 0;
+  }
+
+  .cameras-page .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cameras-page .modal {
+    padding: 20px;
+  }
+
+  .cameras-page .csv-result-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .cameras-page thead th,
+  .cameras-page tbody td {
+    padding: 10px 12px;
+  }
+}

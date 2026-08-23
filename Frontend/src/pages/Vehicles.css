@@ -1,0 +1,827 @@
+/* ============================================================
+   Vehicles.css — DTU Rakshak / Registered Vehicles page
+   ============================================================ */
+
+.vehicles-page {
+  --brand: #16a34a;
+  --brand-dark: #15803d;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-text: #1d4ed8;
+  --gray-light: #f1f5f9;
+  --gray-text: #475569;
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #94a3b8;
+  --border: #e2e8f0;
+  --bg: #f6f8fb;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 32px 40px;
+  box-sizing: border-box;
+}
+
+.vehicles-page * {
+  box-sizing: border-box;
+}
+
+/* ── Topbar ─────────────────────────────────────────────── */
+
+.vehicles-page .topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.vehicles-page .topbar h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.vehicles-page .topbar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.vehicles-page .topbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+
+.vehicles-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.vehicles-page .btn:active {
+  transform: translateY(1px);
+}
+
+.vehicles-page .btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.25);
+}
+
+.vehicles-page .btn-primary:hover {
+  background: var(--brand-dark);
+}
+
+.vehicles-page .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vehicles-page .btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.vehicles-page .btn-secondary:hover {
+  background: var(--gray-light);
+  border-color: #cbd5e1;
+}
+
+.vehicles-page .btn-danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--border);
+}
+
+.vehicles-page .btn-danger:hover {
+  background: var(--danger-light);
+  border-color: #fecaca;
+}
+
+.vehicles-page .btn-icon {
+  padding: 8px;
+  width: 32px;
+  height: 32px;
+}
+
+.vehicles-page .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.vehicles-page .btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Stat cards ─────────────────────────────────────────── */
+
+.vehicles-page div.vh-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.vehicles-page div.vh-stat-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 18px 20px !important;
+  margin: 0 !important;
+}
+
+.vehicles-page div.vh-stat-icon {
+  flex: 0 0 auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.vehicles-page div.vh-stat-icon.vh-icon-blue {
+  background: var(--blue-light) !important;
+  color: var(--blue-text) !important;
+}
+
+.vehicles-page div.vh-stat-icon.vh-icon-green {
+  background: var(--green-light) !important;
+  color: var(--brand-dark) !important;
+}
+
+.vehicles-page div.vh-stat-icon.vh-icon-red {
+  background: var(--danger-light) !important;
+  color: var(--danger) !important;
+}
+
+.vehicles-page div.vh-stat-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+
+.vehicles-page div.vh-stat-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-faint) !important;
+  margin: 0 !important;
+}
+
+.vehicles-page div.vh-stat-value {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+/* ── Card & Toolbar ─────────────────────────────────────── */
+
+.vehicles-page .card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.vehicles-page .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.vehicles-page .search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+.vehicles-page .search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.vehicles-page .search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.vehicles-page .search-input:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.vehicles-page .search-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.vehicles-page .records-count {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+
+.vehicles-page .table-wrap {
+  overflow-x: auto;
+}
+
+.vehicles-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.vehicles-page thead th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 12px 20px;
+  background: #fafbfd;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.vehicles-page tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s ease;
+}
+
+.vehicles-page tbody tr:last-child {
+  border-bottom: none;
+}
+
+.vehicles-page tbody tr:hover {
+  background: #f8fafc;
+}
+
+.vehicles-page tbody td {
+  padding: 14px 20px;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.vehicles-page .plate {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.vehicles-page .cell-bold {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vehicles-page .cell-sub {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.vehicles-page .cell-sm {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.vehicles-page .empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+
+/* ── Badges ─────────────────────────────────────────────── */
+
+.vehicles-page .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vehicles-page .badge.blue {
+  background: var(--blue-light);
+  color: var(--blue-text);
+}
+
+.vehicles-page .badge.gray {
+  background: var(--gray-light);
+  color: var(--gray-text);
+}
+
+.vehicles-page .vh-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vehicles-page .vh-status-badge.vh-status-valid {
+  background: var(--green-light);
+  color: var(--brand-dark);
+}
+
+.vehicles-page .vh-status-badge.vh-status-expired {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.vehicles-page .vh-status-badge.vh-status-guest {
+  background: var(--gray-light);
+  color: var(--gray-text);
+}
+
+/* ── Row actions ────────────────────────────────────────── */
+
+.vehicles-page .actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Pagination ─────────────────────────────────────────── */
+
+.vehicles-page .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.vehicles-page .page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vehicles-page .page-btn:hover {
+  background: var(--gray-light);
+}
+
+.vehicles-page .page-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ── Modal ──────────────────────────────────────────────── */
+
+.vehicles-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.vehicles-page .modal {
+  background: #fff;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+  padding: 24px 28px 28px;
+  animation: modal-in 0.15s ease;
+}
+
+.vehicles-page .modal-lg {
+  max-width: 640px;
+}
+
+.vehicles-page .modal-sm {
+  max-width: 420px;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vehicles-page .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.vehicles-page .modal-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vehicles-page .modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.vehicles-page .modal-close:hover {
+  background: var(--gray-light);
+  color: var(--ink);
+}
+
+.vehicles-page .modal-body-text {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+/* ── Form ───────────────────────────────────────────────── */
+
+.vehicles-page .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vehicles-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vehicles-page .form-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.vehicles-page .form-input,
+.vehicles-page .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vehicles-page .form-input:focus,
+.vehicles-page .form-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.vehicles-page .form-input:disabled {
+  background: var(--gray-light);
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.vehicles-page .phone-group {
+  display: flex;
+  gap: 8px;
+}
+
+.vehicles-page .phone-code-select {
+  flex: 0 0 96px;
+}
+
+.vehicles-page .phone-input {
+  flex: 1;
+}
+
+.vehicles-page .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ── Alerts ─────────────────────────────────────────────── */
+
+.vehicles-page .alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.vehicles-page .alert-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+/* ── Spinner ────────────────────────────────────────────── */
+
+.vehicles-page .spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── CSV import modal ───────────────────────────────────── */
+
+.vehicles-page .csv-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--blue-light);
+  color: var(--blue-text);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.vehicles-page .csv-hint code {
+  background: rgba(37, 99, 235, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.vehicles-page .csv-hint .btn-link {
+  margin-left: auto;
+}
+
+.vehicles-page .csv-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink-faint);
+  background: var(--bg);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  margin-bottom: 6px;
+}
+
+.vehicles-page .csv-drop-zone:hover,
+.vehicles-page .csv-drop-zone.dragging {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue-text);
+}
+
+.vehicles-page .csv-drop-zone.has-file {
+  border-color: var(--brand);
+  background: var(--green-light);
+  color: var(--brand-dark);
+}
+
+.vehicles-page .csv-placeholder p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: inherit;
+}
+
+.vehicles-page .csv-browse {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.vehicles-page .csv-hint-small {
+  font-size: 12px !important;
+  color: var(--ink-faint) !important;
+  margin-top: 4px !important;
+}
+
+.vehicles-page .csv-file-chosen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vehicles-page .csv-filename {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.vehicles-page .csv-filesize {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+/* ── CSV result summary ─────────────────────────────────── */
+
+.vehicles-page .csv-result-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.vehicles-page .csv-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.vehicles-page .csv-stat strong {
+  font-size: 15px;
+  margin-right: 3px;
+}
+
+.vehicles-page .csv-stat.green {
+  background: var(--green-light);
+  color: var(--brand-dark);
+}
+
+.vehicles-page .csv-stat.amber {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+
+.vehicles-page .csv-stat.red {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.vehicles-page .csv-errors-wrap {
+  margin-bottom: 6px;
+}
+
+.vehicles-page .csv-errors-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.vehicles-page .csv-error-table {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.vehicles-page .csv-error-table table {
+  font-size: 13px;
+}
+
+.vehicles-page .csv-error-table thead th {
+  position: sticky;
+  top: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .vehicles-page {
+    padding: 20px 16px;
+  }
+
+  .vehicles-page .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vehicles-page .topbar-actions {
+    justify-content: flex-end;
+  }
+
+  .vehicles-page div.vh-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .vehicles-page .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vehicles-page .search-wrap {
+    max-width: none;
+  }
+
+  .vehicles-page .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicles-page .modal {
+    padding: 20px;
+  }
+
+  .vehicles-page .csv-result-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicles-page thead th,
+  .vehicles-page tbody td {
+    padding: 10px 12px;
+  }
+}

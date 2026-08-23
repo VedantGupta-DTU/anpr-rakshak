@@ -1,0 +1,245 @@
+/* ══════════════════════════════════════════════════════════════
+   AI PLATE SCANNER
+   Builds on the shared design system — only scanner-specific
+   pieces live here.
+   ══════════════════════════════════════════════════════════════ */
+
+.anpr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* ── Alerts inside this page align their icon with the text ── */
+.anpr-page .alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anpr-page .alert code {
+  background: rgba(0, 0, 0, .06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.anpr-page .empty span {
+  font-size: 13px;
+  display: block;
+  margin-top: 4px;
+  opacity: .8;
+}
+
+/* ── Dropzone ─────────────────────────────────────────────── */
+.anpr-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.anpr-dropzone:hover {
+  border-color: var(--purple);
+  background: var(--purple-lt);
+}
+
+.anpr-dropzone.has-image {
+  border-style: solid;
+  background: #0d1117;
+  padding: 0;
+}
+
+.anpr-dropzone img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  display: block;
+}
+
+.anpr-dropzone-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
+}
+
+.anpr-dropzone-empty svg {
+  opacity: .5;
+  margin-bottom: 10px;
+}
+
+.anpr-dropzone-empty p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.anpr-dropzone-empty span {
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── Result ───────────────────────────────────────────────── */
+.anpr-result {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+
+.anpr-crop {
+  display: block;
+  margin: 0 auto 14px;
+  max-width: 100%;
+  max-height: 90px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0d1117;
+}
+
+/* `.plate` is declared in both components.css and pages/logs.css, and the two
+   disagree per-property: logs.css sets only `color: var(--ink)` (dark) while the
+   background still comes from components.css (#1a1a2e, also dark). Inside
+   `.main` that resolves to dark-on-dark. State both explicitly here so this
+   readout never depends on which stylesheet wins. */
+.plate.anpr-plate {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 26px;
+  letter-spacing: 3px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
+}
+
+.anpr-history-row .plate {
+  background: #1a1a2e;
+  color: #fff;
+  font-family: monospace;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.anpr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* ── Decode trace: what the grammar changed ───────────────── */
+.anpr-decode,
+.anpr-alts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.anpr-decode-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.anpr-decode code {
+  font-family: monospace;
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.anpr-decode-raw {
+  background: var(--red-lt);
+  color: var(--red);
+  text-decoration: line-through;
+}
+
+.anpr-decode-final {
+  background: var(--green-lt);
+  color: var(--green-dk);
+  font-weight: 700;
+}
+
+.anpr-alt {
+  font-family: monospace;
+  font-size: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 8px;
+  color: var(--muted);
+  cursor: default;
+}
+
+.anpr-alt em {
+  font-style: normal;
+  opacity: .65;
+  margin-left: 6px;
+  font-size: 11px;
+}
+
+.anpr-hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.anpr-hint.warn {
+  color: var(--red);
+}
+
+.anpr-field-note {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 6px;
+}
+
+/* ── Session history ──────────────────────────────────────── */
+.anpr-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.anpr-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.anpr-history-row .cell-sm-muted {
+  margin-left: auto;
+}
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.anpr-spin {
+  animation: anpr-rotate 1s linear infinite;
+}
+
+@keyframes anpr-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .anpr-grid {
+    grid-template-columns: 1fr;
+  }
+}
